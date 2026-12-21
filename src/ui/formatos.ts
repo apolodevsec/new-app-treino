@@ -19,3 +19,30 @@ export function textoParaInteiroOuNulo(texto: string): number | null {
   const t = texto.trim();
   return t === '' ? null : Number(t);
 }
+
+/** Campo decimal obrigatório, com vírgula ou ponto: vazio ou inválido vira NaN. */
+export function textoParaDecimal(texto: string): number {
+  const t = texto.trim().replace(',', '.');
+  return /^\d+(\.\d+)?$/.test(t) ? Number(t) : Number.NaN;
+}
+
+function umaCasa(kg: number): string {
+  return kg.toFixed(1).replace('.', ',');
+}
+
+/** RT04: gramas → "80,5" (kg com uma casa decimal). */
+export function formatarKg(gramas: number): string {
+  return umaCasa(gramas / 1000);
+}
+
+/** Variação em gramas → "+0,5 kg", "-1,3 kg" ou "0,0 kg". */
+export function formatarVariacaoKg(gramas: number): string {
+  const sinal = gramas > 0 ? '+' : gramas < 0 ? '-' : '';
+  return `${sinal}${formatarKg(Math.abs(gramas))} kg`;
+}
+
+/** `AAAA-MM-DD` → `DD/MM/AAAA`. */
+export function dataIsoParaBr(data: string): string {
+  const [ano, mes, dia] = data.split('-');
+  return `${dia}/${mes}/${ano}`;
+}

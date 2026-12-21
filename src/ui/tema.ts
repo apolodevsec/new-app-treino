@@ -4,6 +4,7 @@ export const cores = {
   texto: '#1B1F24',
   textoSuave: '#59636E',
   borda: '#D0D7DE',
+  grade: '#EAEEF2',
   fundo: '#FFFFFF',
   fundoCampo: '#F6F8FA',
   erro: '#CF222E',

@@ -13,8 +13,13 @@ const mensagens: Record<CodigoErro, (d: Dados) => string> = {
   ALTURA_FORA_DA_FAIXA: (d) => `A altura deve ficar entre ${d.min} e ${d.max} cm.`,
   PERFIL_JA_EXISTE: () => 'Já existe um perfil neste aparelho.',
   PERFIL_INEXISTENTE: () => 'Nenhum perfil encontrado.',
-  PESO_FORA_DA_FAIXA: (d) => `O peso deve ficar entre ${d.min} e ${d.max} kg.`,
+  PESO_FORA_DA_FAIXA: (d) => `O peso deve ficar entre ${kg(d.min)} e ${kg(d.max)} kg.`,
+  PESO_INVALIDO: () => 'Informe o peso em kg, com no máximo uma casa decimal (ex.: 72,5).',
 };
+
+function kg(valor: unknown): string {
+  return Number(valor).toFixed(1).replace('.', ',');
+}
 
 export const MensagensErro = {
   mensagens,

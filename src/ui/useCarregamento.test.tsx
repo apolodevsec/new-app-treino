@@ -22,6 +22,17 @@ describe('useCarregamento', () => {
     expect(carregar).toHaveBeenCalledTimes(2);
   });
 
+  it('recarregar busca de novo sem voltar a carregando', async () => {
+    let n = 0;
+    const carregar = async () => ++n;
+    const { result } = await renderHook(() => useCarregamento(carregar));
+    await waitFor(() => expect(result.current.estado).toEqual({ tipo: 'pronto', valor: 1 }));
+
+    await act(async () => result.current.recarregar());
+
+    expect(result.current.estado).toEqual({ tipo: 'pronto', valor: 2 });
+  });
+
   it('ignora o resultado de uma carga que terminou depois de desmontar', async () => {
     let resolver!: (v: number) => void;
     const carregar = () => new Promise<number>((r) => (resolver = r));

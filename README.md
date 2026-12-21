@@ -22,11 +22,12 @@ src/
   dominio/       Entidades e serviços em TypeScript puro (sem React, sem banco)
     comum/       Resultado, NormalizadorTexto (RT01), DataCalendario e Relogio (RT02/RT03)
     usuario/     RF01: Usuario, UsuarioService, UsuarioRepository
+    peso/        RF02: RegistroPeso, PesoService, PesoRepository
   infra/
     banco/       BancoDados, ExpoBancoDados, Migrador, migracoes
     repositorios/ Sqlite*Repository
     montarServicos.ts  Raiz de composição
-  ui/            Telas, componentes, MensagensErro, hooks
+  ui/            Telas, componentes, gráficos (react-native-svg), MensagensErro, hooks
   app/           Rotas do Expo Router (só ligam rotas às telas)
   testes/        Falsos para testes: repositórios em memória, NodeBancoDados (better-sqlite3)
 ```

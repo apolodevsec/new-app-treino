@@ -17,6 +17,15 @@ describe('MensagensErro (RT05)', () => {
     ).toBe('A altura deve ficar entre 100 e 250 cm.');
   });
 
+  it('mostra limites de peso em kg com uma casa decimal', () => {
+    expect(
+      MensagensErro.traduzir({ codigo: 'PESO_FORA_DA_FAIXA', dados: { min: 20, max: 400 } }),
+    ).toBe('O peso deve ficar entre 20,0 e 400,0 kg.');
+    expect(MensagensErro.traduzir({ codigo: 'PESO_INVALIDO', dados: {} })).toBe(
+      'Informe o peso em kg, com no máximo uma casa decimal (ex.: 72,5).',
+    );
+  });
+
   it('tem uma mensagem não vazia para todo código', () => {
     const codigos = Object.keys(MensagensErro.mensagens) as CodigoErro[];
     for (const codigo of codigos) {

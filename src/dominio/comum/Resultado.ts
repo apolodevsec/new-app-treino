@@ -12,7 +12,8 @@ export type CodigoErro =
   | 'ALTURA_FORA_DA_FAIXA'
   | 'PERFIL_JA_EXISTE'
   | 'PERFIL_INEXISTENTE'
-  | 'PESO_FORA_DA_FAIXA';
+  | 'PESO_FORA_DA_FAIXA'
+  | 'PESO_INVALIDO';
 
 export interface ErroDominio {
   codigo: CodigoErro;

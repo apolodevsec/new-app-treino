@@ -1,5 +1,7 @@
-import { EmBreve } from '@/ui/componentes/EmBreve';
+import { useServicos } from '@/ui/ServicosContext';
+import { PesoTela } from '@/ui/telas/PesoTela';
 
 export default function Peso() {
-  return <EmBreve titulo="Peso" requisito="RF02" />;
+  const { peso } = useServicos();
+  return <PesoTela pesoService={peso} />;
 }

@@ -27,5 +27,8 @@ export function useCarregamento<T>(carregar: () => Promise<T>) {
     setTentativa((n) => n + 1);
   }, []);
 
-  return { estado, tentarDeNovo };
+  /** Busca de novo mantendo o conteúdo atual na tela até a resposta chegar. */
+  const recarregar = useCallback(() => setTentativa((n) => n + 1), []);
+
+  return { estado, tentarDeNovo, recarregar };
 }
