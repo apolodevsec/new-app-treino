@@ -23,6 +23,7 @@ src/
     comum/       Resultado, NormalizadorTexto (RT01), DataCalendario e Relogio (RT02/RT03)
     usuario/     RF01: Usuario, UsuarioService, UsuarioRepository
     peso/        RF02: RegistroPeso, PesoService, PesoRepository
+    exercicio/   RF03: Exercicio, GrupoMuscular, catalogoPadrao, ExercicioService
   infra/
     banco/       BancoDados, ExpoBancoDados, Migrador, migracoes
     repositorios/ Sqlite*Repository

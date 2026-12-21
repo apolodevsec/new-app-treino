@@ -6,7 +6,8 @@ type Dados = Record<string, unknown>;
 const mensagens: Record<CodigoErro, (d: Dados) => string> = {
   NOME_OBRIGATORIO: () => 'Informe o nome.',
   NOME_TAMANHO_INVALIDO: (d) => `O nome deve ter de ${d.min} a ${d.max} caracteres.`,
-  NOME_DUPLICADO: () => 'Já existe um item com esse nome.',
+  NOME_DUPLICADO: (d) =>
+    typeof d.nome === 'string' ? `Já existe “${d.nome}”.` : 'Já existe um item com esse nome.',
   DATA_INVALIDA: () => 'Informe uma data válida no formato DD/MM/AAAA.',
   DATA_NO_FUTURO: () => 'A data não pode estar no futuro.',
   IDADE_FORA_DA_FAIXA: (d) => `A idade deve ficar entre ${d.min} e ${d.max} anos.`,
@@ -15,6 +16,10 @@ const mensagens: Record<CodigoErro, (d: Dados) => string> = {
   PERFIL_INEXISTENTE: () => 'Nenhum perfil encontrado.',
   PESO_FORA_DA_FAIXA: (d) => `O peso deve ficar entre ${kg(d.min)} e ${kg(d.max)} kg.`,
   PESO_INVALIDO: () => 'Informe o peso em kg, com no máximo uma casa decimal (ex.: 72,5).',
+  GRUPO_INVALIDO: () => 'Escolha um grupo muscular.',
+  EXERCICIO_INEXISTENTE: () => 'Exercício não encontrado.',
+  EXERCICIO_PADRAO_PROTEGIDO: () => 'Exercícios do catálogo padrão não podem ser removidos.',
+  EXERCICIO_EM_FICHA: () => 'Este exercício está em uma ficha. Tire-o das fichas antes de remover.',
 };
 
 function kg(valor: unknown): string {

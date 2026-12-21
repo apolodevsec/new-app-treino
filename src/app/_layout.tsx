@@ -19,6 +19,7 @@ export default function RootLayout() {
           name="perfil/novo"
           options={{ title: 'Novo perfil', headerBackVisible: false }}
         />
+        <Stack.Screen name="exercicios" options={{ title: 'Exercícios' }} />
       </Stack>
     </Inicializacao>
   );

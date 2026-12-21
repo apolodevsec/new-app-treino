@@ -13,7 +13,11 @@ export type CodigoErro =
   | 'PERFIL_JA_EXISTE'
   | 'PERFIL_INEXISTENTE'
   | 'PESO_FORA_DA_FAIXA'
-  | 'PESO_INVALIDO';
+  | 'PESO_INVALIDO'
+  | 'GRUPO_INVALIDO'
+  | 'EXERCICIO_INEXISTENTE'
+  | 'EXERCICIO_PADRAO_PROTEGIDO'
+  | 'EXERCICIO_EM_FICHA';
 
 export interface ErroDominio {
   codigo: CodigoErro;

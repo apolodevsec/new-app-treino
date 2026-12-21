@@ -26,6 +26,24 @@ describe('MensagensErro (RT05)', () => {
     );
   });
 
+  it('cita o nome já existente quando o erro traz o nome', () => {
+    expect(
+      MensagensErro.traduzir({ codigo: 'NOME_DUPLICADO', dados: { nome: 'Supino reto' } }),
+    ).toBe('Já existe “Supino reto”.');
+    expect(MensagensErro.traduzir({ codigo: 'NOME_DUPLICADO', dados: {} })).toBe(
+      'Já existe um item com esse nome.',
+    );
+  });
+
+  it('explica as regras de remoção de exercício (RN13)', () => {
+    expect(MensagensErro.traduzir({ codigo: 'EXERCICIO_PADRAO_PROTEGIDO', dados: {} })).toBe(
+      'Exercícios do catálogo padrão não podem ser removidos.',
+    );
+    expect(MensagensErro.traduzir({ codigo: 'EXERCICIO_EM_FICHA', dados: {} })).toBe(
+      'Este exercício está em uma ficha. Tire-o das fichas antes de remover.',
+    );
+  });
+
   it('tem uma mensagem não vazia para todo código', () => {
     const codigos = Object.keys(MensagensErro.mensagens) as CodigoErro[];
     for (const codigo of codigos) {

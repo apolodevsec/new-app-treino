@@ -1,4 +1,5 @@
 import { RelogioFalso } from '../dominio/comum/Relogio';
+import { CATALOGO_PADRAO } from '../dominio/exercicio/catalogoPadrao';
 import { NodeBancoDados } from '../testes/NodeBancoDados';
 import { montarServicos } from './montarServicos';
 
@@ -19,6 +20,22 @@ describe('montarServicos', () => {
     expect(await bd.consultar('SELECT data, peso_g FROM registro_peso')).toEqual([
       { data: '2026-12-21', peso_g: 70500 },
     ]);
+
+    const e = await servicos.exercicio.criar({ nome: 'Pullover', grupo: 'costas' });
+    expect(e.ok).toBe(true);
+    bd.fechar();
+  });
+
+  it('semeia o catálogo padrão a cada abertura, sem duplicar (RN11)', async () => {
+    const bd = NodeBancoDados.abrirEmMemoria();
+    const relogio = new RelogioFalso(new Date(2026, 11, 21));
+
+    await montarServicos(bd, relogio);
+    const servicos = await montarServicos(bd, relogio);
+
+    const catalogo = await servicos.exercicio.listar();
+    expect(catalogo.length).toBe(CATALOGO_PADRAO.length);
+    expect(catalogo.every((e) => e.padrao)).toBe(true);
     bd.fechar();
   });
 });
