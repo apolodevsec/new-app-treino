@@ -1,22 +1,78 @@
 {
-  "name": "app-treino-tmp",
+  "name": "app-treino",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "dependencies": {
     "expo": "~58.1.4",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.1.1",
+    "expo-sqlite": "~58.0.19",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
-    "react-native": "0.88.2"
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0"
   },
   "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.5",
     "@types/react": "~19.3.0",
+    "better-sqlite3": "^13.2.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
+    "eslint-config-prettier": "^10.2.0",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.17",
+    "prettier": "^3.10.3",
+    "react-dom": "19.3.0",
+    "react-test-renderer": "19.3.0",
+    "test-renderer": "^1.3.3",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint",
+    "format": "prettier --write ."
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/*.test.{ts,tsx}",
+      "!src/testes/**",
+      "!src/infra/banco/ExpoBancoDados.ts",
+      "!src/app/**"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 70,
+        "branches": 70,
+        "functions": 70,
+        "statements": 70
+      },
+      "./src/dominio/": {
+        "lines": 90,
+        "branches": 90,
+        "functions": 90,
+        "statements": 90
+      }
+    },
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    }
+  }
 }

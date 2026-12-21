@@ -1,0 +1,29 @@
+import { CodigoErro, ErroDominio } from '../dominio/comum/Resultado';
+
+type Dados = Record<string, unknown>;
+
+/** RT05: a tela traduz o código do erro numa mensagem. */
+const mensagens: Record<CodigoErro, (d: Dados) => string> = {
+  NOME_OBRIGATORIO: () => 'Informe o nome.',
+  NOME_TAMANHO_INVALIDO: (d) => `O nome deve ter de ${d.min} a ${d.max} caracteres.`,
+  NOME_DUPLICADO: () => 'Já existe um item com esse nome.',
+  DATA_INVALIDA: () => 'Informe uma data válida no formato DD/MM/AAAA.',
+  DATA_NO_FUTURO: () => 'A data não pode estar no futuro.',
+  IDADE_FORA_DA_FAIXA: (d) => `A idade deve ficar entre ${d.min} e ${d.max} anos.`,
+  ALTURA_FORA_DA_FAIXA: (d) => `A altura deve ficar entre ${d.min} e ${d.max} cm.`,
+  PERFIL_JA_EXISTE: () => 'Já existe um perfil neste aparelho.',
+  PERFIL_INEXISTENTE: () => 'Nenhum perfil encontrado.',
+  PESO_FORA_DA_FAIXA: (d) => `O peso deve ficar entre ${d.min} e ${d.max} kg.`,
+};
+
+export const MensagensErro = {
+  mensagens,
+
+  traduzir(erro: ErroDominio): string {
+    return mensagens[erro.codigo](erro.dados);
+  },
+
+  falhaInesperada(): string {
+    return 'Algo deu errado. Tente de novo.';
+  },
+};

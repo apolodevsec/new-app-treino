@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "app-treino-tmp",
-    "slug": "app-treino-tmp",
+    "name": "App Treino",
+    "slug": "app-treino",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +20,8 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "scheme": "apptreino",
+    "plugins": ["expo-router", "expo-sqlite"]
   }
 }
