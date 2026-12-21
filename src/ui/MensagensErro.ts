@@ -5,7 +5,10 @@ type Dados = Record<string, unknown>;
 /** RT05: a tela traduz o código do erro numa mensagem. */
 const mensagens: Record<CodigoErro, (d: Dados) => string> = {
   NOME_OBRIGATORIO: () => 'Informe o nome.',
-  NOME_TAMANHO_INVALIDO: (d) => `O nome deve ter de ${d.min} a ${d.max} caracteres.`,
+  NOME_TAMANHO_INVALIDO: (d) =>
+    d.min === 1
+      ? `O nome deve ter até ${d.max} caracteres.`
+      : `O nome deve ter de ${d.min} a ${d.max} caracteres.`,
   NOME_DUPLICADO: (d) =>
     typeof d.nome === 'string' ? `Já existe “${d.nome}”.` : 'Já existe um item com esse nome.',
   DATA_INVALIDA: () => 'Informe uma data válida no formato DD/MM/AAAA.',
@@ -20,6 +23,10 @@ const mensagens: Record<CodigoErro, (d: Dados) => string> = {
   EXERCICIO_INEXISTENTE: () => 'Exercício não encontrado.',
   EXERCICIO_PADRAO_PROTEGIDO: () => 'Exercícios do catálogo padrão não podem ser removidos.',
   EXERCICIO_EM_FICHA: () => 'Este exercício está em uma ficha. Tire-o das fichas antes de remover.',
+  FICHA_INEXISTENTE: () => 'Ficha não encontrada.',
+  FICHA_SEM_EXERCICIOS: () => 'Adicione pelo menos 1 exercício à ficha.',
+  SERIES_FORA_DA_FAIXA: (d) => `${d.exercicio}: as séries devem ficar entre ${d.min} e ${d.max}.`,
+  REPS_FORA_DA_FAIXA: (d) => `${d.exercicio}: as repetições devem ficar entre ${d.min} e ${d.max}.`,
 };
 
 function kg(valor: unknown): string {

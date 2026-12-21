@@ -24,6 +24,7 @@ src/
     usuario/     RF01: Usuario, UsuarioService, UsuarioRepository
     peso/        RF02: RegistroPeso, PesoService, PesoRepository
     exercicio/   RF03: Exercicio, GrupoMuscular, catalogoPadrao, ExercicioService
+    ficha/       RF04: Ficha, ItemFicha, FichaService, FichaRepository
   infra/
     banco/       BancoDados, ExpoBancoDados, Migrador, migracoes
     repositorios/ Sqlite*Repository

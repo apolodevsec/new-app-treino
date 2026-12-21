@@ -1,31 +1,22 @@
-import { Link } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 
-import { EmBreve } from '@/ui/componentes/EmBreve';
-import { cores, espaco } from '@/ui/tema';
+import { useServicos } from '@/ui/ServicosContext';
+import { TreinosTela } from '@/ui/telas/TreinosTela';
 
 export default function Treinos() {
+  const { ficha } = useServicos();
+  const [sinal, setSinal] = useState(0);
+
+  // Recarrega ao voltar do editor de ficha.
+  useFocusEffect(useCallback(() => setSinal((n) => n + 1), []));
+
   return (
-    <View style={estilos.tela}>
-      <EmBreve titulo="Treinos" requisito="RF04 e RF05" />
-      <Link href="/exercicios" style={estilos.link} role="link">
-        Ver catálogo de exercícios
-      </Link>
-    </View>
+    <TreinosTela
+      fichaService={ficha}
+      sinalRecarga={sinal}
+      aoAbrirFicha={(id) => router.push(`/fichas/${id ?? 'nova'}`)}
+      aoAbrirCatalogo={() => router.push('/exercicios')}
+    />
   );
 }
-
-const estilos = StyleSheet.create({
-  tela: { flex: 1 },
-  link: {
-    margin: espaco.m,
-    padding: espaco.m,
-    textAlign: 'center',
-    color: cores.primaria,
-    fontSize: 16,
-    fontWeight: '600',
-    borderWidth: 1,
-    borderColor: cores.primaria,
-    borderRadius: 8,
-  },
-});

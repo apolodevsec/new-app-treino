@@ -17,7 +17,11 @@ export type CodigoErro =
   | 'GRUPO_INVALIDO'
   | 'EXERCICIO_INEXISTENTE'
   | 'EXERCICIO_PADRAO_PROTEGIDO'
-  | 'EXERCICIO_EM_FICHA';
+  | 'EXERCICIO_EM_FICHA'
+  | 'FICHA_INEXISTENTE'
+  | 'FICHA_SEM_EXERCICIOS'
+  | 'SERIES_FORA_DA_FAIXA'
+  | 'REPS_FORA_DA_FAIXA';
 
 export interface ErroDominio {
   codigo: CodigoErro;

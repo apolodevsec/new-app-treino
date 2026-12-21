@@ -23,6 +23,15 @@ describe('montarServicos', () => {
 
     const e = await servicos.exercicio.criar({ nome: 'Pullover', grupo: 'costas' });
     expect(e.ok).toBe(true);
+
+    const f = await servicos.ficha.salvar({
+      nome: 'Treino A',
+      itens: [{ exercicioId: e.ok ? e.valor.id : '', seriesAlvo: 3, repsAlvo: 10 }],
+    });
+    expect(f.ok).toBe(true);
+    expect(await servicos.ficha.listar()).toEqual([
+      { id: expect.any(String), nome: 'Treino A', quantidadeExercicios: 1 },
+    ]);
     bd.fechar();
   });
 

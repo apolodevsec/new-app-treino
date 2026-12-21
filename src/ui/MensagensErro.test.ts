@@ -44,6 +44,30 @@ describe('MensagensErro (RT05)', () => {
     );
   });
 
+  it('diz qual exercício da ficha está fora da faixa (RN15)', () => {
+    expect(
+      MensagensErro.traduzir({
+        codigo: 'SERIES_FORA_DA_FAIXA',
+        dados: { exercicio: 'Remada', min: 1, max: 10 },
+      }),
+    ).toBe('Remada: as séries devem ficar entre 1 e 10.');
+    expect(
+      MensagensErro.traduzir({
+        codigo: 'REPS_FORA_DA_FAIXA',
+        dados: { exercicio: 'Supino', min: 1, max: 50 },
+      }),
+    ).toBe('Supino: as repetições devem ficar entre 1 e 50.');
+    expect(MensagensErro.traduzir({ codigo: 'FICHA_SEM_EXERCICIOS', dados: {} })).toBe(
+      'Adicione pelo menos 1 exercício à ficha.',
+    );
+  });
+
+  it('usa "até" quando o mínimo do nome é 1', () => {
+    expect(
+      MensagensErro.traduzir({ codigo: 'NOME_TAMANHO_INVALIDO', dados: { min: 1, max: 40 } }),
+    ).toBe('O nome deve ter até 40 caracteres.');
+  });
+
   it('tem uma mensagem não vazia para todo código', () => {
     const codigos = Object.keys(MensagensErro.mensagens) as CodigoErro[];
     for (const codigo of codigos) {
